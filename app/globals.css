@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Light mode - Clean, bright AI aesthetic with bordeaux/red/yellow accents */
+  --background: oklch(0.98 0.01 30);
+  --foreground: oklch(0.15 0.02 30);
+  --card: oklch(0.99 0.005 30);
+  --card-foreground: oklch(0.15 0.02 30);
+  --popover: oklch(0.99 0.005 30);
+  --popover-foreground: oklch(0.15 0.02 30);
+  /* Changed primary from blue to bordeaux/red */
+  --primary: oklch(0.45 0.18 15);
+  --primary-foreground: oklch(0.99 0.005 30);
+  /* Changed secondary from orange to golden yellow */
+  --secondary: oklch(0.75 0.15 85);
+  --secondary-foreground: oklch(0.15 0.02 30);
+  --muted: oklch(0.92 0.01 30);
+  --muted-foreground: oklch(0.45 0.05 30);
+  --accent: oklch(0.45 0.18 15);
+  --accent-foreground: oklch(0.99 0.005 30);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0.005 30);
+  --border: oklch(0.85 0.02 30);
+  --input: oklch(0.92 0.01 30);
+  --ring: oklch(0.45 0.18 15);
+  /* Updated chart colors to bordeaux/red/yellow theme */
+  --chart-1: oklch(0.5 0.2 15);
+  --chart-2: oklch(0.7 0.18 85);
+  --chart-3: oklch(0.55 0.18 0);
+  --chart-4: oklch(0.6 0.15 50);
+  --chart-5: oklch(0.65 0.2 340);
+  --radius: 0.75rem;
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Neon glow colors for light mode */
+  --neon-cyan: oklch(0.7 0.28 15);
+  --neon-orange: oklch(0.82 0.22 85);
+  --neon-purple: oklch(0.75 0.25 340);
+}
+
+.dark {
+  /* Dark mode - Extreme future tech with bordeaux/red/yellow neon accents */
+  --background: oklch(0.12 0.02 15);
+  --foreground: oklch(0.98 0.01 15);
+  --card: oklch(0.16 0.03 15);
+  --card-foreground: oklch(0.98 0.01 15);
+  --popover: oklch(0.14 0.02 15);
+  --popover-foreground: oklch(0.98 0.01 15);
+  /* Changed primary from cyan to bright red/bordeaux */
+  --primary: oklch(0.65 0.25 15);
+  --primary-foreground: oklch(0.12 0.02 15);
+  /* Changed secondary from orange to bright yellow */
+  --secondary: oklch(0.8 0.2 85);
+  --secondary-foreground: oklch(0.12 0.02 15);
+  --muted: oklch(0.22 0.03 15);
+  --muted-foreground: oklch(0.65 0.05 15);
+  --accent: oklch(0.65 0.25 15);
+  --accent-foreground: oklch(0.12 0.02 15);
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.98 0.01 15);
+  --border: oklch(0.28 0.04 15);
+  --input: oklch(0.22 0.03 15);
+  --ring: oklch(0.65 0.25 15);
+  /* Updated chart colors to brighter bordeaux/red/yellow theme */
+  --chart-1: oklch(0.7 0.28 15);
+  --chart-2: oklch(0.82 0.22 85);
+  --chart-3: oklch(0.75 0.25 0);
+  --chart-4: oklch(0.78 0.2 50);
+  --chart-5: oklch(0.72 0.28 340);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+
+  /* Neon glow colors for dark mode - brighter bordeaux/red/yellow */
+  /* Changed neon colors from cyan/orange to red/yellow */
+  --neon-cyan: oklch(0.7 0.28 15);
+  --neon-orange: oklch(0.82 0.22 85);
+  --neon-purple: oklch(0.75 0.25 340);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Add subtle grid pattern background for future tech aesthetic */
+    /* Changed grid color from cyan to red */
+    background-image: linear-gradient(rgba(255, 80, 80, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 80, 80, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    /* Prevent horizontal overflow on mobile */
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    /* Changed grid color from cyan to red for dark mode */
+    background-image: linear-gradient(rgba(255, 80, 80, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 80, 80, 0.05) 1px, transparent 1px);
+  }
+
+  /* Neon glow effect utility classes */
+  /* Updated neon glow colors to red/yellow theme */
+  .neon-glow-cyan {
+    box-shadow: 0 0 15px rgba(255, 80, 80, 0.4), 0 0 30px rgba(255, 80, 80, 0.25), 0 0 45px rgba(255, 80, 80, 0.15);
+  }
+
+  .neon-glow-orange {
+    box-shadow: 0 0 15px rgba(255, 200, 80, 0.4), 0 0 30px rgba(255, 200, 80, 0.25), 0 0 45px rgba(255, 200, 80, 0.15);
+  }
+
+  .neon-glow-purple {
+    box-shadow: 0 0 15px rgba(180, 120, 255, 0.4), 0 0 30px rgba(180, 120, 255, 0.25), 0 0 45px
+      rgba(180, 120, 255, 0.15);
+  }
+
+  .neon-border-cyan {
+    /* Changed border color from cyan to red */
+    border: 1px solid rgba(255, 80, 80, 0.6);
+    box-shadow: 0 0 15px rgba(255, 80, 80, 0.3), inset 0 0 15px rgba(255, 80, 80, 0.15);
+  }
+
+  .neon-border-orange {
+    /* Changed border color from orange to yellow */
+    border: 1px solid rgba(255, 200, 80, 0.6);
+    box-shadow: 0 0 15px rgba(255, 200, 80, 0.3), inset 0 0 15px rgba(255, 200, 80, 0.15);
+  }
+
+  /* AI-style holographic effect */
+  .holographic-border {
+    position: relative;
+    border: 1px solid transparent;
+    /* Updated gradient colors to red/yellow theme */
+    background: linear-gradient(var(--background), var(--background)) padding-box,
+      linear-gradient(135deg, oklch(0.7 0.28 15), oklch(0.82 0.22 85), oklch(0.75 0.25 340), oklch(0.7 0.28 15))
+      border-box;
+  }
+
+  /* Scan line effect for futuristic UI */
+  @keyframes scan-line {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  .scan-line-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-line-effect::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    /* Changed scan line color from cyan to red */
+    background: linear-gradient(90deg, transparent, oklch(0.7 0.28 15), transparent);
+    animation: scan-line 3s linear infinite;
+    opacity: 0.3;
+  }
+
+  /* Adding accordion animations */
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  .animate-accordion-down {
+    animation: accordion-down 0.2s ease-out;
+  }
+
+  .animate-accordion-up {
+    animation: accordion-up 0.2s ease-out;
+  }
+
+  /* Enhanced pulse animation for AI elements */
+  @keyframes neon-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      filter: brightness(1) drop-shadow(0 0 8px currentColor);
+    }
+    50% {
+      opacity: 0.85;
+      filter: brightness(1.3) drop-shadow(0 0 12px currentColor);
+    }
+  }
+
+  .animate-neon-pulse {
+    animation: neon-pulse 2s ease-in-out infinite;
+  }
+
+  /* Glitch effect for extreme tech aesthetic */
+  @keyframes glitch {
+    0% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(-2px, 2px);
+    }
+    40% {
+      transform: translate(-2px, -2px);
+    }
+    60% {
+      transform: translate(2px, 2px);
+    }
+    80% {
+      transform: translate(2px, -2px);
+    }
+    100% {
+      transform: translate(0);
+    }
+  }
+
+  .glitch-effect:hover {
+    animation: glitch 0.3s ease-in-out;
+  }
+}

@@ -1,3 +1,6 @@
+export const dynamic = "force-dynamic";
+
+
 import { WineTastingForm } from "@/components/wine-tasting-form"
 import {
   getPredefinedCountries,
